@@ -1,4 +1,4 @@
-To simplify the parsing process, the **Plan** annotation is used to decorate methods are either to *overwrite* or be *inject*ed into a method of another class.
+To simplify the parsing process, the **Plan** annotation is currently used as a catch-all to decorate all methods that are to modify other functions. This is subject to change, and this page (hopefully) will be updated to reflect that.
 
 The **Plan** annotation has two parameters:
 * `method`: the *case-sensitive* name of the method to modify, or `<init>` for the constructor
