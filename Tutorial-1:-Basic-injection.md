@@ -80,7 +80,7 @@ For this tutorial, let's inject a `Sysout` into the `Foo#getFoo()` method. To do
    Likewise, if the target method is static, then the decorated method must also be static.
 3. It must have the same parameters as the target method
 
-Note: if rules 2 and 3 are broken, Blueprint will try to work around that, but it may run into errors, if, for example, you tried to access a shadowed instance field from a method that should have been static.
+Note: if rule 3 is broken, Blueprint will try to work around that, but your mileage may vary.
 
 With these rules in mind, lets add a new method into our `FooInjector` class:
 ```java
