@@ -1,5 +1,3 @@
-**NOTE**: This tutorial explains how Blueprint *should* work, not how it works currently. Please wait for the next commit before expecting any of this to work.
-
 For this series of tutorials, we will be working with these two example classes:
 
 ```java
