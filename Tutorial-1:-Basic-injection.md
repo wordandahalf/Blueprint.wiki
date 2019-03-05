@@ -35,20 +35,17 @@ public class FooInjectior {
 
 In this tutorial, you will learn the simplest of injection using Blueprint: injecting code into a method.
 This is as simple as a few annotations and a method call.
-### The Blueprint annotation
+### The Blueprint annotation and the Blueprints class
 Firstly, the class containing injection code must be decorated with
 `@Blueprint`. It has one parameter, `target`, which should be set to the fully qualified name of the class which code should be injected into.
 
 *A few caveats*: Blueprint currently does not support injecting into classes that have already been loaded, nor does it support injecting into JRE system classes.
 
-`@Blueprint` indicates to the `BlueprintAnnotationProcessor` that this class contains injection logic. However, in order for the annotation processor to scan the class, you must add it to the queue via `Blueprints#add`. The `add` method has three parameters, `clazz`, `loader`, and `classpath`.
-* `Class<?> clazz`: The Class object which contains the injection logic, in this case `FooInjectior.class`
-* `ClassLoader loader`: The ClassLoader which Blueprint will load the modified class with.
-* `String classpath`: The classpath which Blueprint should look for the target class in.
+`@Blueprint` indicates to the `BlueprintAnnotationProcessor` that this class contains injection logic. However, in order for the annotation processor to scan the class, you must add it to the queue via `Blueprints#add`. The `add` method has just one parameter, `clazz`, the class which contains injection logic. In this case it is `FooInjector.class`.
 
-For the sake of this tutorial and convention, we will use an overload of the `add` method that only needs the `clazz` parameter. This simply calls the other method with `loader` as `null` and `classpath` as `""`.
+Next, to apply the loaded injection logic, you have to call `Blueprints#apply`. This method cycles through the loaded injectors, applying them and finally loading the modified classes.
 
-Using our examples, `FooInjectior` now looks like this:
+Thus, `FooInjectior` now looks like this:
 
 ```java
 package blueprintTest;
@@ -57,12 +54,13 @@ package blueprintTest;
 public class FooInjectior {
     public static void main(String[] args) {
         Blueprints.add(FooInjectior.class);
+        Blueprints.apply();
 ...
 ```
 
 That's all the setup you need! Next, we head into the world of injection with Blueprint!
 ### The Inject annotation
-`@Inject` is the simplest of the various injection annotations. It has the parameters `target` and `at`.
+`@Inject` is the simplest, yet most complex of the various injection annotations. It has the parameters `target` and `at`.
 * `target`: The *case-sensitive* name of the method to inject into.
 * `at`: The `@At` which describes the location within the target method to inject into.
 
